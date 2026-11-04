@@ -3,7 +3,7 @@ local M = {}
 
 function M.apply(config)
 	config.color_scheme = "Catppuccin Mocha"
-	config.window_background_opacity = 0.85
+	config.window_background_opacity = 1.0
 	config.macos_window_background_blur = 20
 
 	-- Silence the "bing" on \a (bell) -- e.g. shell tab-completion errors, or a

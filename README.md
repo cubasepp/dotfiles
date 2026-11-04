@@ -51,6 +51,12 @@ battery, clock). `use_fancy_tab_bar` is off — that is what allows real powerli
 separators, at the cost of the native macOS tab strip. The status line renders *inside*
 the tab bar, so hiding the bar hides both.
 
+Font settings adapt per window: Retina displays use 13pt and standard displays use
+14pt, with Normal hinting and a fully opaque background on both. The config uses
+WezTerm's reported DPI (below 120 selects the standard-display settings) and checks
+about once a second, so dragging a window between displays updates its font size
+automatically. Separate windows can use different sizes at the same time.
+
 Keys on top of the defaults: workspaces (`CMD+SHIFT+P` switch, `CMD+SHIFT+N` new,
 `CMD+SHIFT+E` rename, `CMD+ALT+arrows` cycle), remote domains (`CMD+SHIFT+I` new tab on
 the Pi, `CMD+SHIFT+O` domain picker), and QuickSelect "insert path" on `CTRL+SHIFT+Space`.

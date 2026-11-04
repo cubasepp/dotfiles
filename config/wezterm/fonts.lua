@@ -10,9 +10,9 @@ local M = {}
 --
 -- The MacBook panel is ~254 ppi and renders at 2x; the iiyama ultrawide is
 -- ~109 ppi and gets no HiDPI mode from macOS, so a glyph there has less than
--- half the pixels. At 12pt the stems land on ~1px and the tab pills in
--- tabbar.lua go visibly jaggy. Two extra points buys back the pixels.
-M.HIDPI_FONT_SIZE = 12.0
+-- half the pixels. Use 13pt on Retina and 14pt on the external panel
+-- to keep text readable at each display density.
+M.HIDPI_FONT_SIZE = 13.0
 M.LODPI_FONT_SIZE = 14.0
 
 -- WezTerm on macOS reports DPI as 72 * backingScaleFactor, i.e. 144 on Retina
@@ -20,11 +20,10 @@ M.LODPI_FONT_SIZE = 14.0
 -- splits the usual X11 pair (96 vs 192), so the same rule works on the pi.
 local HIDPI_THRESHOLD = 120
 
--- Hinting. "Light" snaps stems to the pixel grid vertically only, which is what
--- keeps 14pt legible at 1x; at 2x there are enough pixels that the unhinted
--- "Normal" shape is the more faithful one.
+-- Use normal hinting on both display types for crisper glyphs.
+-- Normal is the default gray-level hinting algorithm; it is not unhinted.
 local HIDPI_HINTING = "Normal"
-local LODPI_HINTING = "Light"
+local LODPI_HINTING = "Normal"
 
 local function overrides_for(dpi)
 	if dpi and dpi < HIDPI_THRESHOLD then
