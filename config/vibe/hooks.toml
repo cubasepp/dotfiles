@@ -1,0 +1,34 @@
+# cubasepp: managed by configure/vibe.sh
+# Report Vibe's state to Herdr (sidebar, `herdr agent list`, notifications,
+# session restore). The script does nothing outside a Herdr pane.
+
+[[hooks]]
+name = "herdr-session-start"
+type = "session_start"
+command = "python3 ~/.vibe/hooks/herdr-report.py"
+timeout = 5.0
+
+[[hooks]]
+name = "herdr-working"
+type = "pre_agent"
+match = "main"
+command = "python3 ~/.vibe/hooks/herdr-report.py"
+timeout = 5.0
+
+[[hooks]]
+name = "herdr-tool-ran"
+type = "post_tool"
+command = "python3 ~/.vibe/hooks/herdr-report.py"
+timeout = 5.0
+
+[[hooks]]
+name = "herdr-notify"
+type = "notification"
+command = "python3 ~/.vibe/hooks/herdr-report.py"
+timeout = 5.0
+
+[[hooks]]
+name = "herdr-session-end"
+type = "session_end"
+command = "python3 ~/.vibe/hooks/herdr-report.py"
+timeout = 5.0

@@ -27,6 +27,12 @@ Config-only (not installed by this repo, but configured if present):
   Adds an `M` ("mark") leader on top of the upstream defaults: `Mr` read,
   `Mu` unread, `Mt` toggle, `MA` whole folder read, plus `Mu`/`Mq` in the
   message viewer.
+- **Mistral Vibe** — hooks (`config/vibe/`) that report Vibe's state to
+  [Herdr](https://herdr.dev): it then shows up in the sidebar and
+  `herdr agent list` (idle/working/blocked) and resumes after a Herdr restart.
+  Installed into `~/.vibe/`; an existing `hooks.toml` not managed by cubasepp
+  is left alone. Debug with `VIBE_HERDR_DEBUG=1 vibe`
+  (log: `~/.vibe/logs/herdr-hook.log`).
 
 ### WezTerm
 
