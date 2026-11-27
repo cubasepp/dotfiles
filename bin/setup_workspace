@@ -1,9 +1,29 @@
 #!/bin/bash
 
 # setup_workspace - Copy config files from stylink-backend
+#
+# Usage: setup_workspace [-f|--force]
+#   -f, --force  Overwrite files that already exist in the target
 
 SOURCE_DIR="$HOME/work/stylink/stylink-backend"
 TARGET_DIR="$PWD"
+FORCE=false
+
+for arg in "$@"; do
+  case "$arg" in
+    -f|--force) FORCE=true ;;
+    -h|--help)
+      echo "Usage: setup_workspace [-f|--force]"
+      echo "  -f, --force  Overwrite files that already exist in the target"
+      exit 0
+      ;;
+    *)
+      echo "Unknown option: $arg" >&2
+      echo "Usage: setup_workspace [-f|--force]" >&2
+      exit 1
+      ;;
+  esac
+done
 
 # Icons
 CHECK="✅"
@@ -33,8 +53,11 @@ for file in "${FILES[@]}"; do
     continue
   fi
 
-  if [ -f "$TARGET_FILE" ]; then
-    echo "$SKIP $file - Already exists"
+  if [ -f "$TARGET_FILE" ] && [ "$FORCE" = true ]; then
+    cp "$SOURCE_FILE" "$TARGET_FILE"
+    echo "$CHECK $file - Overwritten"
+  elif [ -f "$TARGET_FILE" ]; then
+    echo "$SKIP $file - Already exists (use --force to overwrite)"
   else
     cp "$SOURCE_FILE" "$TARGET_FILE"
     echo "$CHECK $file - Copied"
