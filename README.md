@@ -33,6 +33,23 @@ Config-only (not installed by this repo, but configured if present):
   Installed into `~/.vibe/`; an existing `hooks.toml` not managed by cubasepp
   is left alone. Debug with `VIBE_HERDR_DEBUG=1 vibe`
   (log: `~/.vibe/logs/herdr-hook.log`).
+- **Claude Code** — keeps Claude away from secrets (`config/claude/`): deny rules
+  for `~/.zshenv`, `~/.zshrc.local`, every `.env*` file and the 1Password CLI, plus
+  a Bash hook that blocks the same in shell commands. Merged into
+  `~/.claude/settings.json` (needs `jq`); every other setting there stays.
+- **OpenCode** — denies reads of those shell files and `.env*` files, and denies
+  direct use of the 1Password CLI (`config/opencode/`). Merged into
+  `${XDG_CONFIG_HOME:-~/.config}/opencode/opencode.json` (needs `jq`); other
+  settings stay. Its shell rules are best-effort command matching.
+- **GitHub Copilot CLI** — installs a user-level `PreToolUse` hook
+  (`config/copilot/`) that blocks tool arguments referencing protected files,
+  the token name or the `op` CLI. Other Copilot surfaces need repository hooks.
+- **Codex** — installs a user-level `PreToolUse` hook (`config/codex/`) that
+  checks every tool call for protected paths, the token name or the `op` CLI.
+  Review and trust the hook once in Codex before it runs.
+  Hook checks inspect tool request text: they stop accidents, not deliberate
+  obfuscation. Exported environment variables remain visible to `env`; export
+  no secrets globally.
 
 ### WezTerm
 
