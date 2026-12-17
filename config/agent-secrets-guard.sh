@@ -17,7 +17,7 @@ fi
 
 pattern='zshenv|zshrc\.local|OP_SERVICE_ACCOUNT_TOKEN'
 pattern+='|(^|[/[:space:]"'\''=<>:])\.env'
-pattern+='|(^|[;&|(`[:space:]])op([[:space:]]|$)'
+pattern+='|(^|[;&|("'\''(`[:space:]])op([[:space:]]|$)'
 
 if printf '%s' "$input" | grep -qE "$pattern"; then
   reason="Blocked: this tool request touches a protected secret file, token, or 1Password CLI"
