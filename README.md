@@ -33,6 +33,11 @@ Config-only (not installed by this repo, but configured if present):
   Installed into `~/.vibe/`; an existing `hooks.toml` not managed by cubasepp
   is left alone. Debug with `VIBE_HERDR_DEBUG=1 vibe`
   (log: `~/.vibe/logs/herdr-hook.log`).
+- **Claude Code** — keeps Claude away from secrets (`config/claude/`): deny rules
+  for `~/.zshenv`, `~/.zshrc.local`, every `.env*` file and the 1Password CLI, plus
+  a Bash hook that blocks the same in shell commands. Merged into
+  `~/.claude/settings.json` (needs `jq`); every other setting there stays.
+  Environment variables stay visible to `env`: export no secrets globally.
 
 ### WezTerm
 
