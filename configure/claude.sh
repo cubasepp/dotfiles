@@ -16,11 +16,16 @@ else
 
   [ -s "$SETTINGS" ] || echo '{}' >"$SETTINGS"
 
-  merged=$(jq -s '
+  if merged=$(jq -s '
     .[0] as $cur | .[1] as $guard
     | $cur
     | .permissions.deny = ((($cur.permissions.deny // []) + $guard.permissions.deny) | unique)
     | .hooks.PreToolUse = ((($cur.hooks.PreToolUse // []) + $guard.hooks.PreToolUse)
         | unique_by(.matcher, [.hooks[].command]))
-  ' "$SETTINGS" "$GUARD") && printf '%s\n' "$merged" >"$SETTINGS"
+  ' "$SETTINGS" "$GUARD"); then
+    tmp=$(mktemp "$CLAUDE_DIR/settings.json.XXXXXX")
+    printf '%s\n' "$merged" >"$tmp" && mv "$tmp" "$SETTINGS"
+  else
+    echo "Skip claude: $SETTINGS is not valid JSON; it was left unchanged"
+  fi
 fi

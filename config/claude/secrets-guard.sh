@@ -13,7 +13,18 @@ pattern+='|(^|[/[:space:]"'\''=<>:])\.env'
 # The op CLI as a command of its own, not "stop" or "git stash pop".
 pattern+='|(^|[;&|(`[:space:]])op([[:space:]]|$)'
 
-if jq -r '.tool_input.command // empty' | grep -qE "$pattern"; then
+# Fail closed: without jq the command cannot be checked, so it does not run.
+if ! command -v jq >/dev/null 2>&1; then
+  echo "Secrets guard cannot run: jq is required" >&2
+  exit 2
+fi
+
+if ! command=$(jq -r '.tool_input.command // empty'); then
+  echo "Secrets guard cannot parse the tool request" >&2
+  exit 2
+fi
+
+if printf '%s' "$command" | grep -qE "$pattern"; then
   echo "Blocked: this command touches a secret file, a token or the 1Password CLI" >&2
   exit 2
 fi
